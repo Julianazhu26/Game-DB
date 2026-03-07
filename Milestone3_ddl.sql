@@ -23,7 +23,7 @@ CREATE TABLE ExpansionsGames (
 	gameID  VARCHAR,
 	versionName VARCHAR,
 	releaseYear INTEGER, 
-	expansionPrice INTEGER, 
+	expansionPrice FLOAT, 
 	expansionRating INTEGER,
 	PRIMARY KEY (gameID, versionName),
 	FOREIGN KEY (gameID) 
@@ -77,7 +77,7 @@ CREATE TABLE Materials (
 	materialNum INTEGER,
 	materialProducer INTEGER,
 	componentType VARCHAR,
-	materialPrice INTEGER,
+	materialPrice FLOAT,
 	PRIMARY KEY (materialID, materialProducer)) 
 
 CREATE TABLE Critics1 (
@@ -106,20 +106,20 @@ CREATE TABLE PlaySessions (
 	sessionID  INTEGER,
 	sessionLocation VARCHAR,
 	sessionPlaytime INTEGER, 
-	sessionDate INTEGER, 
+	sessionDate VARCHAR, 
 	sessionScore INTEGER,
 	PRIMARY KEY (sessionID)) 
 
 CREATE TABLE Players1 (
-	sessionID  INTEGER,
-	playerID INTEGER,
-	playerSocial INTEGER, 
+	sessionID  VARCHAR,
+	playerID VARCHAR,
+	playerSocial VARCHAR, 
 	PRIMARY KEY (sessionID, playerID))
 
 CREATE TABLE Players2 (
-	sessionID  INTEGER,
-	playerID INTEGER,
-	playerDOB INTEGER, 
+	sessionID  VARCHAR,
+	playerID VARCHAR,
+	playerDOB VARCHAR, 
 	PRIMARY KEY (sessionID, playerID),
 	FOREIGN KEY (sessionID, playerID) 
 REFERENCES Players1
@@ -127,7 +127,7 @@ ON DELETE CASCADE)
 
 CREATE TABLE Players3 (
 	playerSocial  VARCHAR,
-	playerDOB INTEGER,
+	playerDOB VARCHAR,
 	playerName VARCHAR, 
 	PRIMARY KEY (playerSocial, playerDOB))
 
@@ -242,19 +242,19 @@ insert into VisualArtists
 values('RedDelicious', 11231998, 6104423400, 'Graphic Designer', 'Bachelor');
 
 insert into ExpansionsGames 
-values('203-12', 'Picnic Version', 2018, 18, 8);
+values('203-12', 'Picnic Version', 2018, 18.50, 8);
 
 insert into ExpansionsGames 
-values('102-09', 'Carnival Version', 2011, 10, 10);
+values('102-09', 'Carnival Version', 2011, 10.99, 10);
 
 insert into ExpansionsGames 
-values('020-10', 'Marshmallow', 2012, 9, 7);
+values('020-10', 'Marshmallow', 2012, 9.99, 7);
 
 insert into ExpansionsGames 
-values('918-11', 'Panda Version', 2014, 24, 5);
+values('918-11', 'Panda Version', 2014, 24.00, 5);
 
 insert into ExpansionsGames 
-values('234-91', 'Conda Version', 2011, 17, 4);
+values('234-91', 'Conda Version', 2011, 17.99, 4);
 
 insert into Games 
 values
@@ -280,7 +280,7 @@ insert into Platform3
 values(1234567890, 'North America')
 
 insert into Materials
-values('987-654', 50, 12345678, 'Plastic', 80)
+values('987-654', 50, 12345678, 'Plastic', 80.00)
 
 insert into Critics1
 values('myAccount1', 'Excellent game with amazing visuals!')
