@@ -257,4 +257,47 @@ insert into ExpansionsGames
 values('234-91', 'Conda Version', 2011, 17, 4);
 
 insert into Games 
-values('1000-234-1234', 'Monopoly', 1997, 34, );
+values('1000-234-1234', 'Monopoly', 8, 'mechanics');
+values('1001-234-5678', 'Valorant', 10, 'mechanics');
+values('1002-234-1234', 'Chess', 2, 'mechanics');
+values('1003-234-1234', 'Scrabble', 4, 'mechanics');
+values('1004-234-5678', 'CS:G0', 10, 'mechanics');
+
+insert into Digital 
+values('1001-234-5678')
+
+insert into NonDigital 
+values('1000-234-1234')
+
+insert into Platform1
+values('Steam', 1234567890)
+
+insert into Platform2
+values('Steam', 'North America')
+
+insert into Platform3
+values(1234567890, 'North America')
+
+insert into Materials
+values('987-654', 50, 12345678, 'Plastic', 80)
+
+insert into Critics1
+values('myAccount1', 'Excellent game with amazing visuals!')
+
+insert into Critics2
+values('myAccount1', 18)
+
+insert into Critics3
+values('Excellent game with amazing visuals!', 'Positive Penny')
+
+insert into PlaySessions
+values('1234-5678-1234', 'Vancouver', 136, '2026-01-04', 30)
+
+insert into Players1
+values('1234-5678-1234', '574883TGC', 'gamergame32')
+
+insert into Players2
+values('1234-5678-1234', '574883TGC', '2004-03-20')
+
+insert into Players3
+values('gamergame32', '2004-03-20', 'John Smith')
