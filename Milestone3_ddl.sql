@@ -20,7 +20,7 @@ CREATE TABLE VisualArtists (
 	PRIMARY KEY (aName, artistPhoneNum)) 
 
 CREATE TABLE ExpansionsGames (
-	gameID  INTEGER,
+	gameID  VARCHAR,
 	versionName VARCHAR,
 	releaseYear INTEGER, 
 	expansionPrice INTEGER, 
@@ -31,7 +31,7 @@ REFERENCES Games
 ON DELETE CASCADE)
 
 CREATE TABLE Games (
-	gameID  INTEGER,
+	gameID  VARCHAR,
 	title VARCHAR,
 	participantsNum  INTEGER, 
 	mechanics VARCHAR, 
@@ -39,14 +39,14 @@ CREATE TABLE Games (
 
 
 CREATE TABLE Digital (
-	gameID  INTEGER,
+	gameID  VARCHAR,
 	PRIMARY KEY (gameID),
 	FOREIGN KEY (gameID) REFERENCES Games (gameID)
 )
 
 
 CREATE TABLE NonDigital (
-	gameID  INTEGER,
+	gameID  VARCHAR,
 	PRIMARY KEY (gameID),
 	FOREIGN KEY (gameID) REFERENCES Games (gameID)
 ) 
@@ -73,7 +73,7 @@ CREATE TABLE Platform3 (
 
 
 CREATE TABLE Materials (
-	materialID INTEGER,
+	materialID VARCHAR,
 	materialNum INTEGER,
 	materialProducer INTEGER,
 	componentType VARCHAR,
@@ -258,11 +258,11 @@ values('234-91', 'Conda Version', 2011, 17, 4);
 
 insert into Games 
 values
-('1000-234-1234', 'Monopoly', 8, 'mechanics'),
-('1001-234-5678', 'Valorant', 10, 'mechanics'),
-('1002-234-1234', 'Chess', 2, 'mechanics'),
-('1003-234-1234', 'Scrabble', 4, 'mechanics'),
-('1004-234-5678', 'CS:G0', 10, 'mechanics');
+('1000-234-1234', 'Monopoly', 8, 'Roll-and-Move'),
+('1001-234-5678', 'Valorant', 10, 'FPS'),
+('1002-234-1234', 'Chess', 2, 'Strategy board game'),
+('1003-234-1234', 'Scrabble', 4, 'Word game'),
+('1004-234-5678', 'CS:G0', 10, 'FPS');
 
 insert into Digital 
 values('1001-234-5678')
