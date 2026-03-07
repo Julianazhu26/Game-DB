@@ -1,8 +1,5 @@
 
 
-
-
-
 CREATE TABLE Developers (
 	devName VARCHAR,
 	devLocation VARCHAR,
@@ -13,8 +10,8 @@ CREATE TABLE Developers (
 
 CREATE TABLE VisualArtists (
 	aName VARCHAR,
-	aDOB INTEGER,
-	artistPhoneNum INTEGER, 
+	aDOB DATE,
+	artistPhoneNum VARCHAR, 
 	roles VARCHAR, 
 	education VARCHAR,
 	PRIMARY KEY (aName, artistPhoneNum)) 
@@ -107,7 +104,7 @@ CREATE TABLE PlaySessions (
 	sessionID  VARCHAR,
 	sessionLocation VARCHAR,
 	sessionPlaytime INTEGER, 
-	sessionDate VARCHAR, 
+	sessionDate DATE, 
 	sessionScore INTEGER,
 	PRIMARY KEY (sessionID)) 
 
@@ -120,7 +117,7 @@ CREATE TABLE Players1 (
 CREATE TABLE Players2 (
 	sessionID  VARCHAR,
 	playerID VARCHAR,
-	playerDOB VARCHAR, 
+	playerDOB DATE, 
 	PRIMARY KEY (sessionID, playerID),
 	FOREIGN KEY (sessionID, playerID) 
 REFERENCES Players1
@@ -128,7 +125,7 @@ ON DELETE CASCADE)
 
 CREATE TABLE Players3 (
 	playerSocial  VARCHAR,
-	playerDOB VARCHAR,
+	playerDOB DATE,
 	playerName VARCHAR, 
 	PRIMARY KEY (playerSocial, playerDOB))
 
@@ -145,7 +142,7 @@ REFERENCES Critics1)
 CREATE TABLE Hires (
 	devName  VARCHAR,
 	aName VARCHAR,
-	artistPhoneNum INTEGER, 
+	artistPhoneNum VARCHAR, 
 	PRIMARY KEY (devName, aName, artistPhoneNum),
 	FOREIGN KEY (devName) 
 REFERENCES Developers, 
@@ -226,19 +223,19 @@ insert into Developers
 values('M2', '1441 Amsterdam.', 80000, 2001);
 
 insert into VisualArtists 
-values('Gala', 04011998, 3028990129, 'Graphic Designer', 'Masters');
+values('Gala', '1998-04-01', '302-899-0129', 'Graphic Designer', 'Masters');
 
 insert into VisualArtists 
-values('PinkLady', 01212002, 8102989903, 'Coloring', 'Bachelor');
+values('PinkLady', '2002-01-21', '810-298-9903', 'Coloring', 'Bachelor');
 
 insert into VisualArtists 
-values('Fuji', 12121987, 2310192990, 'Line Drawing', 'Masters');
+values('Fuji', '1987-12-12', '231-019-2990', 'Line Drawing', 'Masters');
 
 insert into VisualArtists 
-values('Honeycrisp', 03122000, 7856330911, 'Photographer', 'HighSchool');
+values('Honeycrisp', '2000-12-03', '785-633-0911', 'Photographer', 'HighSchool');
 
 insert into VisualArtists 
-values('RedDelicious', 11231998, 6104423400, 'Graphic Designer', 'Bachelor');
+values('RedDelicious', '1998-11-23','610-442-3400', 'Graphic Designer', 'Bachelor');
 
 insert into Games 
 values
@@ -246,7 +243,7 @@ values
 ('1001-234-5678', 'Valorant', 10, 'FPS'),
 ('1002-234-1234', 'Chess', 2, 'Strategy board game'),
 ('1003-234-1234', 'Scrabble', 4, 'Word game'),
-('1004-234-5678', 'CS:G0', 10, 'FPS');
+('1004-234-5678', 'CS:GO', 10, 'FPS');
 
 insert into ExpansionsGames 
 values('1000-234-1234', 'Picnic Version', 2018, 18.50, 8);
@@ -267,7 +264,7 @@ insert into Digital
 values('1001-234-5678'), ('1004-234-5678');
 
 insert into NonDigital 
-values('1000-234-1234'), ('1003-234-1234');
+values('1000-234-1234'), ('1003-234-1234'), ('1002-234-1234');
 
 insert into Platform1
 values('Steam', 1234567890), ('Epic Games', 2134559012);
