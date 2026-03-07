@@ -19,6 +19,14 @@ CREATE TABLE VisualArtists (
 	education VARCHAR,
 	PRIMARY KEY (aName, artistPhoneNum)) 
 
+CREATE TABLE Games (
+	gameID  VARCHAR,
+	title VARCHAR,
+	participantsNum  INTEGER, 
+	mechanics VARCHAR, 
+	PRIMARY KEY (gameID)) 
+
+
 CREATE TABLE ExpansionsGames (
 	gameID  VARCHAR,
 	versionName VARCHAR,
@@ -29,13 +37,6 @@ CREATE TABLE ExpansionsGames (
 	FOREIGN KEY (gameID) 
 REFERENCES Games
 ON DELETE CASCADE)
-
-CREATE TABLE Games (
-	gameID  VARCHAR,
-	title VARCHAR,
-	participantsNum  INTEGER, 
-	mechanics VARCHAR, 
-	PRIMARY KEY (gameID)) 
 
 
 CREATE TABLE Digital (
@@ -80,6 +81,11 @@ CREATE TABLE Materials (
 	materialPrice FLOAT,
 	PRIMARY KEY (materialID, materialProducer)) 
 
+CREATE TABLE Critics3(
+	criticRating VARCHAR,
+	criticName VARCHAR,
+	PRIMARY KEY (criticRating)) 
+
 CREATE TABLE Critics1 (
 	socialMediaHandle VARCHAR,
 	criticRating VARCHAR,
@@ -96,14 +102,9 @@ CREATE TABLE Critics2 (
 
 
 
-CREATE TABLE Critics3(
-	criticRating VARCHAR,
-	criticName VARCHAR,
-	PRIMARY KEY (criticRating)) 
-
 
 CREATE TABLE PlaySessions (
-	sessionID  INTEGER,
+	sessionID  VARCHAR,
 	sessionLocation VARCHAR,
 	sessionPlaytime INTEGER, 
 	sessionDate VARCHAR, 
@@ -133,39 +134,37 @@ CREATE TABLE Players3 (
 
 
 CREATE TABLE Rates (
-	gameID  INTEGER,
+	gameID  VARCHAR,
 	socialMediaHandle VARCHAR,
 	PRIMARY KEY (gameID, socialMediaHandle),
 	FOREIGN KEY (gameID) 
 REFERENCES Games, 
 FOREIGN KEY (socialMediaHandle) 
-REFERENCES Critics) 
+REFERENCES Critics1) 
 
 CREATE TABLE Hires (
-	devName  INTEGER,
+	devName  VARCHAR,
 	aName VARCHAR,
 	artistPhoneNum INTEGER, 
 	PRIMARY KEY (devName, aName, artistPhoneNum),
 	FOREIGN KEY (devName) 
 REFERENCES Developers, 
-FOREIGN KEY (aName) 
-REFERENCES VisualArtists,
-FOREIGN KEY (artistPhoneNum) 
-REFERENCES VisualArtists) 
+FOREIGN KEY (aName, artistPhoneNum) 
+REFERENCES VisualArtists(aName, artistPhoneNum)) 
 
 CREATE TABLE Provides (
-	gameID  INTEGER,
+	gameID  VARCHAR,
 	platformName VARCHAR,
 	PRIMARY KEY (gameID, platformName),
 	FOREIGN KEY (gameID) 
 REFERENCES Games, 
 FOREIGN KEY (platformName) 
-REFERENCES Platforms) 
+REFERENCES Platform1) 
 
 CREATE TABLE Requires (
-	gameID  INTEGER,
-	materialID INTEGER,
-	materialProducer VARCHAR, 
+	gameID  VARCHAR,
+	materialID VARCHAR,
+	materialProducer INTEGER, 
 	PRIMARY KEY (gameID, materialID, materialProducer),
 	FOREIGN KEY (gameID) 
 REFERENCES Games, 
@@ -173,8 +172,8 @@ FOREIGN KEY (materialID, materialProducer)
 REFERENCES Materials(materialID, materialProducer)) 
 
 CREATE TABLE Has (
-	gameID  INTEGER,
-	sessionID INTEGER,
+	gameID  VARCHAR,
+	sessionID VARCHAR,
 	PRIMARY KEY (gameID, sessionID),
 	FOREIGN KEY (gameID) 
 REFERENCES Games, 
@@ -188,10 +187,10 @@ CREATE TABLE Sells (
 	FOREIGN KEY (devName) 
 REFERENCES Developers, 
 FOREIGN KEY (platformName) 
-REFERENCES Platforms) 
+REFERENCES Platform1) 
 
 CREATE TABLE DevelopGames (
-	gameID  INTEGER,
+	gameID  VARCHAR,
 	devName VARCHAR,
 	title  VARCHAR,	
 participantsNum INTEGER,
@@ -201,9 +200,9 @@ participantsNum INTEGER,
 REFERENCES Developers) 
 
 CREATE TABLE NonDigitalMaterials (
-	gameID  INTEGER,
-	materialID INTEGER,
-	materialProducer VARCHAR,	
+	gameID  VARCHAR,
+	materialID VARCHAR,
+	materialProducer INTEGER,	
 	PRIMARY KEY (gameID, materialID, materialProducer),
 	FOREIGN KEY (gameID) 
 REFERENCES NonDigital, 
@@ -241,21 +240,6 @@ values('Honeycrisp', 03122000, 7856330911, 'Photographer', 'HighSchool');
 insert into VisualArtists 
 values('RedDelicious', 11231998, 6104423400, 'Graphic Designer', 'Bachelor');
 
-insert into ExpansionsGames 
-values('203-12', 'Picnic Version', 2018, 18.50, 8);
-
-insert into ExpansionsGames 
-values('102-09', 'Carnival Version', 2011, 10.99, 10);
-
-insert into ExpansionsGames 
-values('020-10', 'Marshmallow', 2012, 9.99, 7);
-
-insert into ExpansionsGames 
-values('918-11', 'Panda Version', 2014, 24.00, 5);
-
-insert into ExpansionsGames 
-values('234-91', 'Conda Version', 2011, 17.99, 4);
-
 insert into Games 
 values
 ('1000-234-1234', 'Monopoly', 8, 'Roll-and-Move'),
@@ -264,41 +248,61 @@ values
 ('1003-234-1234', 'Scrabble', 4, 'Word game'),
 ('1004-234-5678', 'CS:G0', 10, 'FPS');
 
+insert into ExpansionsGames 
+values('1000-234-1234', 'Picnic Version', 2018, 18.50, 8);
+
+insert into ExpansionsGames 
+values('1001-234-5678', 'Carnival Version', 2011, 10.99, 10);
+
+insert into ExpansionsGames 
+values('1002-234-1234', 'Marshmallow', 2012, 9.99, 7);
+
+insert into ExpansionsGames 
+values('1003-234-1234', 'Panda Version', 2014, 24.00, 5);
+
+insert into ExpansionsGames 
+values('1004-234-5678', 'Conda Version', 2011, 17.99, 4);
+
 insert into Digital 
-values('1001-234-5678')
+values('1001-234-5678'), ('1004-234-5678');
 
 insert into NonDigital 
-values('1000-234-1234')
+values('1000-234-1234'), ('1003-234-1234');
 
 insert into Platform1
-values('Steam', 1234567890)
+values('Steam', 1234567890), ('Epic Games', 2134559012);
+	
 
 insert into Platform2
-values('Steam', 'North America')
+values('Steam', 'North America'), ('Epic Games', 'Europe');
 
 insert into Platform3
-values(1234567890, 'North America')
+values(1234567890, 'North America'),(2134559012, 'Europe');
 
 insert into Materials
-values('987-654', 50, 12345678, 'Plastic', 80.00)
-
-insert into Critics1
-values('myAccount1', 'Excellent game with amazing visuals!')
-
-insert into Critics2
-values('myAccount1', 18)
+values('987-654', 50, 12345678, 'Plastic', 80.00),
+	('999-123', 32, 203912341, 'Wood', 50.99);
 
 insert into Critics3
-values('Excellent game with amazing visuals!', 'Positive Penny')
+values('Excellent game with amazing visuals!', 'Positive Penny'), 
+	('Needs optimization, way too costly and lags a lot.', 'Negative John');
+
+insert into Critics1
+values('myAccount1', 'Excellent game with amazing visuals!'),
+	('myAccount2', 'Needs optimization, way too costly and lags a lot.');
+
+insert into Critics2
+values('myAccount1', 18), ('myAccount2', 16);
+
 
 insert into PlaySessions
-values('1234-5678-1234', 'Vancouver', 136, '2026-01-04', 30)
+values('1234-5678-1234', 'Vancouver', 136, '2026-01-04', 30);
 
 insert into Players1
-values('1234-5678-1234', '574883TGC', 'gamergame32')
+values('1234-5678-1234', '574883TGC', 'gamergame32');
 
 insert into Players2
-values('1234-5678-1234', '574883TGC', '2004-03-20')
+values('1234-5678-1234', '574883TGC', '2004-03-20');
 
 insert into Players3
-values('gamergame32', '2004-03-20', 'John Smith')
+values('gamergame32', '2004-03-20', 'John Smith');
