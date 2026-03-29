@@ -79,10 +79,10 @@ async function testOracleConnection() {
 async function fetchDemotableFromDb() {
     return await withOracleDB(async (connection) => {
         // We changed DEMOTABLE to authors here!
-        const result = await connection.execute('SELECT * FROM authors');
+        const result = await connection.execute('SELECT gameID, title, participantsNum, mechanics FROM Games');
         return result.rows;
-    }).catch(() => {
-        
+    }).catch((err) => {
+        console.error(err);
         return [];
     });
 }
@@ -95,51 +95,57 @@ async function initiateDemotable() {
             console.log('Table might not exist, proceeding to create...');
         }
 
-        const result = await connection.execute(`
-            CREATE TABLE DEMOTABLE (
-                id NUMBER PRIMARY KEY,
-                name VARCHAR2(20)
-            )
-        `);
+        // const result = await connection.execute(`
+        //     CREATE TABLE DEMOTABLE (
+        //         id NUMBER PRIMARY KEY,
+        //         name VARCHAR2(20)
+        //     )
+        // `);
         return true;
     }).catch(() => {
         return false;
     });
 }
-
-async function insertDemotable(id, name) {
+//updated
+async function insertDemotable(id, title, participants, mechanics) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `INSERT INTO DEMOTABLE (id, name) VALUES (:id, :name)`,
-            [id, name],
+            `INSERT INTO Games (gameId, title, participantsNum, mechanics) VALUES (:1, :2, :3, :4)`,
+            [id, title, participants, mechanics],
             { autoCommit: true }
         );
 
         return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
+    }).catch((err) => {
+        //updated
+        console.error(err);
         return false;
     });
 }
 
-async function updateNameDemotable(oldName, newName) {
+async function updateNameDemotable(oldTitle, newTitle) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `UPDATE DEMOTABLE SET name=:newName where name=:oldName`,
-            [newName, oldName],
+            `UPDATE Games SET title=:1 where title=:2`,
+            [newTitle, oldTitle],
             { autoCommit: true }
         );
 
         return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
+    }).catch((err) => {
+        //updated
+        console.error(err);
         return false;
     });
 }
 
 async function countDemotable() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT Count(*) FROM DEMOTABLE');
+        const result = await connection.execute('SELECT Count(*) FROM Games');
         return result.rows[0][0];
-    }).catch(() => {
+    }).catch((err) => {
+        //updated
+        console.error(err);
         return -1;
     });
 }

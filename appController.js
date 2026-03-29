@@ -29,9 +29,10 @@ router.post("/initiate-demotable", async (req, res) => {
     }
 });
 
+//updated
 router.post("/insert-demotable", async (req, res) => {
-    const { id, name } = req.body;
-    const insertResult = await appService.insertDemotable(id, name);
+    const { id, title, participants, mechanics } = req.body;
+    const insertResult = await appService.insertDemotable(id, title, participants, mechanics);
     if (insertResult) {
         res.json({ success: true });
     } else {
@@ -39,9 +40,10 @@ router.post("/insert-demotable", async (req, res) => {
     }
 });
 
+//updated
 router.post("/update-name-demotable", async (req, res) => {
-    const { oldName, newName } = req.body;
-    const updateResult = await appService.updateNameDemotable(oldName, newName);
+    const { oldTitle, newTitle } = req.body;
+    const updateResult = await appService.updateNameDemotable(oldTitle, newTitle);
     if (updateResult) {
         res.json({ success: true });
     } else {

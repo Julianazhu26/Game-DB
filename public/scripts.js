@@ -82,17 +82,24 @@ async function resetDemotable() {
 async function insertDemotable(event) {
     event.preventDefault();
 
+    // added values according to html
     const idValue = document.getElementById('insertId').value;
-    const nameValue = document.getElementById('insertName').value;
+    const titleValue = document.getElementById('insertTitle').value;
+    const participantsValue = document.getElementById('insertParticipants').value;
+    const mechanicsValue = document.getElementById('insertMechanics').value;
 
     const response = await fetch('/insert-demotable', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
+
+        //updated 
         body: JSON.stringify({
             id: idValue,
-            name: nameValue
+            title: titleValue,
+            participants: participantsValue,
+            mechanics: mechanicsValue
         })
     });
 
@@ -111,8 +118,9 @@ async function insertDemotable(event) {
 async function updateNameDemotable(event) {
     event.preventDefault();
 
-    const oldNameValue = document.getElementById('updateOldName').value;
-    const newNameValue = document.getElementById('updateNewName').value;
+    //updated 
+    const oldTitleValue = document.getElementById('updateOldTitle').value;
+    const newTitleValue = document.getElementById('updateNewTitle').value;
 
     const response = await fetch('/update-name-demotable', {
         method: 'POST',
@@ -120,8 +128,9 @@ async function updateNameDemotable(event) {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            oldName: oldNameValue,
-            newName: newNameValue
+            //updated
+            oldTitle: oldTitleValue,
+            newTitle: newTitleValue
         })
     });
 
