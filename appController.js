@@ -51,12 +51,13 @@ router.post("/insert-digital", async (req, res) => {
     const { gameId } = req.body;
     const insertResult = await appService.insertDigital(gameId);
 
-    if (insertResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
-    // res.json(result);
+    // if (insertResult) {
+    //     res.json({ success: true });
+    // } else {
+    //     //res.status(500).json({ success: false });
+    //     res.json(result); 
+    // }
+    res.json(insertResult);
 });
 
 //updated
