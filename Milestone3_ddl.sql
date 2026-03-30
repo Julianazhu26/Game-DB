@@ -1,5 +1,5 @@
 DROP TABLE NonDigitalMaterials;
-DROP TABLE DevelopeGames;
+DROP TABLE DevelopGames;
 DROP TABLE Sells;
 DROP TABLE Has;
 DROP TABLE Requires;
@@ -22,7 +22,7 @@ DROP TABLE Platform2;
 DROP TABLE Platform1;
 DROP TABLE Platform3;
 DROP TABLE VisualArtists;
-DROP TABLE Developers;
+DROP TABLE Developers CASCADE CONSTRAINTS;
 
 
 

@@ -20,6 +20,12 @@ router.get('/demotable', async (req, res) => {
     res.json({data: tableContent});
 });
 
+//digital table
+router.get('/digital-table', async (req, res) => {
+    const tableContent = await appService.fetchDigitalDb();
+    res.json({data: tableContent});
+});
+
 router.post("/initiate-demotable", async (req, res) => {
     const initiateResult = await appService.initiateDemotable();
     if (initiateResult) {
@@ -38,6 +44,19 @@ router.post("/insert-demotable", async (req, res) => {
     } else {
         res.status(500).json({ success: false });
     }
+});
+
+//insertion for digital 
+router.post("/insert-digital", async (req, res) => {
+    const { gameId } = req.body;
+    const insertResult = await appService.insertDigital(gameId);
+
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+    // res.json(result);
 });
 
 //updated

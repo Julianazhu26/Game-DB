@@ -87,6 +87,21 @@ async function fetchDemotableFromDb() {
     });
 }
 
+//insert for digital
+async function fetchDigitalDb() {
+    return await withOracleDB(async (connection) => {
+        // SQL statement 
+        const result = await connection.execute(`
+            SELECT d.gameID, g.title
+            FROM Digital d
+            Join Games g ON d.gameID = g.gameID`);
+        return result.rows;
+    }).catch((err) => {
+        console.error(err);
+        return [];
+    });
+}
+
 async function initiateDemotable() {
     return await withOracleDB(async (connection) => {
         try {
@@ -110,8 +125,13 @@ async function initiateDemotable() {
 async function insertDemotable(id, title, participants, mechanics) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `INSERT INTO Games (gameId, title, participantsNum, mechanics) VALUES (:1, :2, :3, :4)`,
-            [id, title, participants, mechanics],
+            `INSERT INTO Games (gameId, title, participantsNum, mechanics) VALUES (:gameId, :title, :participantsNum, :mechanics)`,
+            { 
+                gameId: id, 
+                title: title, 
+                participantsNum: participants, 
+                mechanics: mechanics 
+            },
             { autoCommit: true }
         );
 
@@ -120,6 +140,30 @@ async function insertDemotable(id, title, participants, mechanics) {
         //updated
         console.error(err);
         return false;
+    });
+}
+
+//insertion for digital
+async function insertDigital(gameId) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `INSERT INTO Digital (gameID) VALUES (:gameID)`,
+            { gameID: gameId },
+            { autoCommit: true }
+        );
+        //note: add on same line
+        return { success: true, message: `'${gameId}' added successfully!`};
+    }).catch((err) => {
+        //updated
+        return { success: false, message: "Game ID does not exist in Games yet."};
+        // console.error("Error:", err.message);
+
+        // foreign key does not exist 
+        // if (err.errorNum == 2291) {
+        //     //note: use `` 
+        //     return {success: false, message: `The Game ID '${gameId}' does not exist in the Game Table yet.`};
+            
+        // }
     });
 }
 
@@ -156,5 +200,9 @@ module.exports = {
     initiateDemotable, 
     insertDemotable, 
     updateNameDemotable, 
-    countDemotable
+    countDemotable,
+
+    //updated ones
+    insertDigital,
+    fetchDigitalDb
 };

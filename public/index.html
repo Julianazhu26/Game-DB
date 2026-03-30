@@ -42,6 +42,22 @@
 
     <br><hr><br> <!-- ========================================================================= -->
 
+    <br><hr><br>
+
+    <h2>Show Digital Game Table</h2>
+    <table id="digitalTable" border="1">
+        <thead>
+            <tr>
+                <th>Game ID</th>
+                <th>Title</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <br><hr><br>
+
     <h2>Reset Demotable</h2>
     <p>If you wish to reset the table press on the reset button. If this is the first time you're running this page, you MUST use reset</p>
     <button id="resetDemotable"> reset </button> <br>
@@ -60,6 +76,18 @@
         <button type="submit"> insert </button> <br>
     </form>
     <div id="insertResultMsg"></div>
+
+    <br><hr><br> <!-- ========================================================================= -->
+
+    <!-- add for insertion into digital(has foreign key) -->
+    <h2> Insert Values into Digital Game </h2>
+
+    <form id="insertDigital">
+       Game ID: <input type = "text" id = "insertDigitalID" placeholder = "Enter Digital Game ID" required> <br> <br>
+
+        <button type="submit"> insert digital game </button> <br>
+    </form>
+    <div id="insertDigitalResultMsg"></div>
 
     <br><hr><br> <!-- ========================================================================= -->
 
