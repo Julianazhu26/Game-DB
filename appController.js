@@ -86,5 +86,17 @@ router.get('/count-demotable', async (req, res) => {
     }
 });
 
+//delete
+router.delete('/delete-game', async (req, res) => {
+    const { id } = req.body;
+    const deleteResult = await appService.deleteGame(id);
+
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 
 module.exports = router;

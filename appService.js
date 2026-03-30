@@ -194,6 +194,24 @@ async function countDemotable() {
     });
 }
 
+//delete 
+async function deleteGame(id) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM Games where gameID = :id`,
+            {id: id},
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch((err) => {
+        //updated
+        console.error(err);
+        return false;
+    });
+}
+
+
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
@@ -204,5 +222,7 @@ module.exports = {
 
     //updated ones
     insertDigital,
-    fetchDigitalDb
+    fetchDigitalDb,
+    //delete
+    deleteGame
 };

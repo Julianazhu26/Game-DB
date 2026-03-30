@@ -205,6 +205,7 @@ async function updateNameDemotable(event) {
 // Counts rows in the demotable.
 // Modify the function accordingly if using different aggregate functions or procedures.
 async function countDemotable() {
+    
     const response = await fetch("/count-demotable", {
         method: 'GET'
     });
@@ -220,6 +221,35 @@ async function countDemotable() {
     }
 }
 
+//delete
+async function deleteGame(event) {
+    event.preventDefault();
+
+     // get id 
+    const idDelete = document.getElementById('deleteGameID').value;
+
+    const response = await fetch("/delete-game", {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            id: idDelete
+        })
+    });
+
+    const responseData = await response.json();
+    const messageElement = document.getElementById('deleteGameResultMsg');
+
+    if (responseData.success) {
+        // const tupleCount = responseData.count;
+        messageElement.textContent = `This game has been deleted!`;
+        fetchTableData();
+    } else {
+        messageElement.textContent = "Error deleting game!";
+    }
+}
+
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
@@ -232,8 +262,10 @@ window.onload = function() {
     document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
     document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
-    // updates
+    // insert
      document.getElementById("insertDigital").addEventListener("submit", insertDigital);
+     //delete
+     document.getElementById("deleteGame").addEventListener("submit", deleteGame);
 
 };
 

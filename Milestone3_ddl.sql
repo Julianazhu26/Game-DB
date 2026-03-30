@@ -67,13 +67,13 @@ CREATE TABLE ExpansionsGames (
 CREATE TABLE Digital (
     gameID VARCHAR(255),
     PRIMARY KEY (gameID),
-    FOREIGN KEY (gameID) REFERENCES Games(gameID)
+    FOREIGN KEY (gameID) REFERENCES Games(gameID) ON DELETE CASCADE
 );
 
 CREATE TABLE NonDigital (
     gameID VARCHAR(255),
     PRIMARY KEY (gameID),
-    FOREIGN KEY (gameID) REFERENCES Games(gameID)
+    FOREIGN KEY (gameID) REFERENCES Games(gameID) ON DELETE CASCADE
 );
 
 CREATE TABLE Platform1 (
@@ -193,7 +193,7 @@ CREATE TABLE Has (
     gameID VARCHAR(255),
     sessionID VARCHAR(255),
     PRIMARY KEY (gameID, sessionID),
-    FOREIGN KEY (gameID) REFERENCES Games(gameID), 
+    FOREIGN KEY (gameID) REFERENCES Games(gameID) ON DELETE CASCADE,
     FOREIGN KEY (sessionID) REFERENCES PlaySessions(sessionID)
 );
 
