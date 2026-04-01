@@ -172,24 +172,24 @@ async function updateNameDemotable(id, change) {
         const set = [];
         const attr = {id};
         if (change.title) {
-            set.push("title =: title");
+            set.push("title = :title");
             attr.title = change.title;
         }
 
-        if (change.participantsNum) {
-            set.push("participantsNum =: participantsNum");
-            attr.participantsNum = change.participantsNum;
+        if (change.participantsNum != null && change.participantsNum !== "") {
+            set.push("participantsNum = :participantsNum");
+            attr.participantsNum = Number(change.participantsNum);
         }
 
         if (change.mechanics) {
-            set.push("mechanics =: mechanics");
+            set.push("mechanics = :mechanics");
             attr.mechanics= change.mechanics;
         }
         
         if (set.length === 0) 
             return false; // no updates
 
-        const query = `UPDATE Games SET ${set.join(',')} where gameID=:id`;
+        const query = `UPDATE Games SET ${set.join(', ')} where gameID=:id`;
 
         const result = await connection.execute(
             query, attr, {autoCommit: true}

@@ -177,9 +177,9 @@ async function updateNameDemotable(event) {
 
     //updated 
     const gameID = document.getElementById('updateGameID').value;
-    const newTitle = document.getElementById('updateNewTitle').value;
-    const newParNum = document.getElementById('updateParNum').value;
-    const newMech = document.getElementById('updateMechanics').value;
+    const newTitle = document.getElementById('updateNewTitle').value || null;
+    const newParNum = document.getElementById('updateParNum').value || null;
+    const newMech = document.getElementById('updateMechanics').value || null;
 
     const response = await fetch('/update-name-demotable', {
         method: 'POST',
