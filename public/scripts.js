@@ -256,6 +256,77 @@ async function deleteGame(event) {
     }
 }
 
+//projection 
+async function projectGame(event) {
+    event.preventDefault();
+
+     // get the attributes to project 
+    const attributes = document.getElementById('projectionAttributes').value;
+
+    const array = attributes.split(',');
+    const table = [];
+
+    // loop for cleaning up the input table for later 
+    for(let i = 0; i < array.length; i++){
+        table.push(array[i].trim());
+    }
+
+    //communication 
+    const response = await fetch("/project-game", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            attributes: table
+        })
+    });
+
+    //response 
+    const responseData = await response.json();
+    // const messageElement = document.getElementById('deleteGameResultMsg');
+    // selected attributes to include
+    const newA = document.getElementById("projectionColumns");
+    const newB = document.querySelector("#projectionTable tbody");
+    const messageElement = document.getElementById("projectionResultMsg");
+
+    //make the game table empty 
+    newA.innerHTML = "";
+    newB.innerHTML = "";
+
+
+    //result 
+    if (responseData.success) {
+        // const tupleCount = responseData.count;
+        
+        //build table when successfully selected certain attributes
+        for(let a = 0; a < table.length; a++) {
+            const th = document.createElement("th");
+            th.textContent = table[a];
+            newA.appendChild(th);
+        }
+
+        //create new rows 
+        for(let b = 0; b < responseData.data.length; b++) {
+            const rowInfo = responseData.data[b];
+            const info = newB.insertRow();
+
+            //fill the correct info 
+            for(let c = 0; c < rowInfo.length; c++) {
+                const box = info.insertCell();
+                box.textContent = rowInfo[c];
+        }
+        }
+        
+
+        //success message
+        messageElement.textContent = `Attributes successfully selected!`;
+        // fetchTableData();
+    } else {
+        messageElement.textContent = "Error selecting attributes! ";
+    }
+}
+
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
@@ -272,6 +343,8 @@ window.onload = function() {
      document.getElementById("insertDigital").addEventListener("submit", insertDigital);
      //delete
      document.getElementById("deleteGame").addEventListener("submit", deleteGame);
+     //projection
+     document.getElementById("projectionGame").addEventListener("submit", projectGame);
 
 };
 

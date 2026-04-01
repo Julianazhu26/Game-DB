@@ -229,7 +229,31 @@ async function deleteGame(id) {
         console.error(err);
         return false;
     });
+    
 }
+
+//projection
+async function projectGame(attributes) {
+    return await withOracleDB(async (connection) => {
+
+        // put it back together 
+        const names = attributes.join(',');
+        
+        const result = await connection.execute(
+            `SELECT ${names} FROM Games`,
+            // {id: id},
+            // { autoCommit: true }
+        );
+
+        return result.rows;
+    }).catch((err) => {
+        //updated
+        console.error(err);
+        return false;
+    });
+    
+}
+
 
 
 module.exports = {
@@ -244,5 +268,7 @@ module.exports = {
     insertDigital,
     fetchDigitalDb,
     //delete
-    deleteGame
+    deleteGame,
+    //projection
+    projectGame
 };

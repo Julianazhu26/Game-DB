@@ -99,5 +99,17 @@ router.delete('/delete-game', async (req, res) => {
     }
 });
 
+//projection
+router.post('/project-game', async (req, res) => {
+    const { attributes } = req.body;
+    const projectionResult = await appService.projectGame(attributes);
+
+    if (projectionResult) {
+        res.json({ success: true, data: projectionResult});
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 
 module.exports = router;
