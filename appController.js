@@ -62,8 +62,9 @@ router.post("/insert-digital", async (req, res) => {
 
 //updated
 router.post("/update-name-demotable", async (req, res) => {
-    const { oldTitle, newTitle } = req.body;
-    const updateResult = await appService.updateNameDemotable(oldTitle, newTitle);
+    const {id, title, participantsNum, mechanics} = req.body;
+    const change = {title, participantsNum, mechanics};
+    const updateResult = await appService.updateNameDemotable(id, change);
     if (updateResult) {
         res.json({ success: true });
     } else {

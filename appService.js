@@ -167,12 +167,32 @@ async function insertDigital(gameId) {
     });
 }
 
-async function updateNameDemotable(oldTitle, newTitle) {
+async function updateNameDemotable(id, change) {
     return await withOracleDB(async (connection) => {
+        const set = [];
+        const attr = {id};
+        if (change.title) {
+            set.push("title =: title");
+            attr.title = change.title;
+        }
+
+        if (change.participantsNum) {
+            set.push("participantsNum =: participantsNum");
+            attr.participantsNum = change.participantsNum;
+        }
+
+        if (change.mechanics) {
+            set.push("mechanics =: mechanics");
+            attr.mechanics= change.mechanics;
+        }
+        
+        if (set.length === 0) 
+            return false; // no updates
+
+        const query = `UPDATE Games SET ${set.join(',')} where gameID=:id`;
+
         const result = await connection.execute(
-            `UPDATE Games SET title=:1 where title=:2`,
-            [newTitle, oldTitle],
-            { autoCommit: true }
+            query, attr, {autoCommit: true}
         );
 
         return result.rowsAffected && result.rowsAffected > 0;

@@ -176,8 +176,10 @@ async function updateNameDemotable(event) {
     event.preventDefault();
 
     //updated 
-    const oldTitleValue = document.getElementById('updateOldTitle').value;
-    const newTitleValue = document.getElementById('updateNewTitle').value;
+    const gameID = document.getElementById('updateGameID').value;
+    const newTitle = document.getElementById('updateNewTitle').value;
+    const newParNum = document.getElementById('updateParNum').value;
+    const newMech = document.getElementById('updateMechanics').value;
 
     const response = await fetch('/update-name-demotable', {
         method: 'POST',
@@ -186,8 +188,10 @@ async function updateNameDemotable(event) {
         },
         body: JSON.stringify({
             //updated
-            oldTitle: oldTitleValue,
-            newTitle: newTitleValue
+            id: gameID,
+            title: newTitle,
+            participantsNum: newParNum,
+            mechanics: newMech
         })
     });
 
@@ -195,10 +199,12 @@ async function updateNameDemotable(event) {
     const messageElement = document.getElementById('updateNameResultMsg');
 
     if (responseData.success) {
-        messageElement.textContent = "Name updated successfully!";
+        messageElement.textContent = "Game updated successfully!";
+        messageElement.style.color = "green";
         fetchTableData();
     } else {
-        messageElement.textContent = "Error updating name!";
+        messageElement.textContent = "Error updating game!";
+        messageElement.style.color = "red";
     }
 }
 
