@@ -448,6 +448,23 @@ async function joinExpansion() {
 }
 
 
+// helper function for UI
+function showSection(id) {
+    if (!Array.isArray(id)) id = [id];
+    document.querySelectorAll('.optionButtons').forEach(section => {
+        section.style.display = 'none';
+    });
+
+    id.forEach(i => {
+        const sect = document.getElementById(i);
+        if (!sect) return;
+        if(sect) sect.style.display = "block";
+    }
+
+    );
+}
+
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -472,6 +489,13 @@ window.onload = function() {
 
      //join
      document.getElementById("joinFilter").addEventListener("click", joinExpansion);
+
+     // UI sections
+     document.getElementById("filtersAndExpansion").addEventListener("click", () => showSection(["projectionSection", "joinSection"]));
+     document.getElementById("inserting").addEventListener("click", () => showSection(["insertSection", "insertDigSection"]));
+     document.getElementById("updating").addEventListener("click", () => showSection(["updateSection"]));
+     document.getElementById("table").addEventListener("click", () => showSection(["digitalTable"]));
+     document.getElementById("deleting").addEventListener("click", () => showSection(["deletion"]));
 };
 
 // General function to refresh the displayed table data. 
@@ -480,3 +504,4 @@ function fetchTableData() {
     fetchAndDisplayUsers();
     fetchDigitalTable();
 }
+

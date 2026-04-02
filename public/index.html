@@ -6,10 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Link to the external CSS stylesheet. Uncomment if you wish to customize or add styling. -->
-    <!-- <link rel="stylesheet" href="styles.css">   -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@300..700&family=Titan+One&display=swap" rel="stylesheet">
 
     <title>Database Application</title>
 </head>
+
 <body>
     <!-- ===================================================================================== -->
     <!-- Display the current status of the database connection. 
@@ -22,34 +26,161 @@
         <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading...">
     </h1>
 
-    <br><hr><br> <!-- ========================================================================= -->
-    <h2>Choose attributes to display</h2>
-    <p>Attributes including: gameID, title, participantsNum, mechanics </p>
-    <form id="projectionGame">
-        Attributes: <input type="text" id="projectionAttributes" placeholder="gameID, title, participantsNum, mechanics" required> <br><br>
+    <h2>Option Buttons</h2>
+    <div class="menu">
+        <button id="filtersAndExpansion">Show Filters and Join</button>
+        <button id="inserting">Insert New Data</button>
+        <button id="updating">Update Data</button>
+        <button id="table">Show Digital Games</button>
+        <button id="deleting">Delete Data</button>
+    </div> 
 
-        <button type="submit"> confirm </button> <br>
-    </form>
+    <div id = "container">
+        <div id="projectionSection" class="optionButtons">
+            <br><hr><br>
+            <h2>Choose attributes to display</h2>
+            <p>Attributes including: gameID, title, participantsNum, mechanics </p>
+            <form id="projectionGame">
+                Attributes: <input type="text" id="projectionAttributes" placeholder="gameID, title, participantsNum, mechanics" required> <br><br>
     
-    <table id="projectionTable" border="1">
-        <thead><tr id="projectionColumns"></tr>
-                <!-- <th>Game ID</th>
-                <th>Title</th>
-                <th>Participants</th>
-                <th>Mechanics</th> -->
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-    <div id="projectionResultMsg"></div>
+                <button type="submit"> confirm </button> <br>
+            </form>
+            
+            <table id="projectionTable" border="1">
+                <thead><tr id="projectionColumns"></tr>
+                        <!-- <th>Game ID</th>
+                        <th>Title</th>
+                        <th>Participants</th>
+                        <th>Mechanics</th> -->
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <div id="projectionResultMsg"></div>
+    
+        </div>
+  <!-- Show 'Join Expansions Table'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+    
+        <div id="joinSection" class="optionButtons">
+            <br><hr><br>
+            <h2>Game and Expansions</h2>
+        
+            <table id="expansionTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Game ID</th>
+                        <th>Title</th>
+                        <th>Participants</th>
+                        <th>Mechanics</th>
+                        <th>Version Name</th>
+                        <th>Release Year</th>
+                        <th>Price</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <select id = "joinAttr">
+                <option value="g.title"> Game Title </option>
+                <option value="e.versionName"> Game Version </option>
+                <option value="e.releaseYear"> Release Year </option>
+            </select>
+        
+            <select id="joinOp">
+                <option value="=">=</option>
+                <option value="LIKE">LIKE</option>
+            </select>
+         
+            <input type = "text" id="joinBy" placeholder = "Enter join condition">
+            <button id="joinFilter"> Join </button>
+            <div id="joinResultMsg"></div>
+        </div>
+
+        <div id="insertSection" class="optionButtons">
+            <br><hr><br>
+            <h2> Insert New Games </h2>
+            <form id="insertDemotable">
+                Game ID: <input type="text" id="insertId" placeholder="Enter Game ID" required> <br><br>
+                Title: <input type="text" id="insertTitle" placeholder="Enter Title" maxlength="255" required> <br><br>
+                Participants: <input type="number" id="insertParticipants" placeholder="Enter Max Participants"> <br><br>
+                Mechanics: <input type="text" id="insertMechanics" placeholder="Enter Mechanics" maxlength="255"> <br><br>
+        
+                <button type="submit"> insert </button> <br>
+            </form>
+            <div id="insertResultMsg"></div>
+        </div>
+
+         <!-- add for insertion into digital(has foreign key) -->
+        <div id="insertDigSection" class="optionButtons">
+            <br><hr><br>
+            <h2> Insert New Digital Games </h2>
+
+            <form id="insertDigital">
+            Game ID: <input type = "text" id = "insertDigitalID" placeholder = "Enter Digital Game ID" required> <br> <br>
+
+                <button type="submit"> insert digital game </button> <br>
+            </form>
+            <div id="insertDigitalResultMsg"></div>
+        </div>
+
+        <div id="updateSection" class="optionButtons">
+            <br><hr><br>
+            <h2>Update Game Attributes</h2>
+            <p>The values are case sensitive and if you enter in the wrong case, the update statement will not do anything.</p>
+            <form id="updataNameDemotable">
+                Game ID: <input type="text" id="updateGameID" placeholder="Enter Game ID" required> <br><br>
+                New Title: <input type="text" id="updateNewTitle" placeholder="Enter New Title" maxlength="255"> <br><br>
+    
+                Participants Number: <input type="number" id="updateParNum" placeholder="Enter new participant number"> <br><br>
+                Mechanics: <input type="text" id="updateMechanics" placeholder="Enter new mechanics" maxlength="255"> <br><br>
+                <button type="submit"> Update </button> <br>
+            </form>
+            <!-- A placeholder to display messages related to the update operation. -->
+            <div id="updateNameResultMsg"></div>
+        </div>
+
+        <div id="digitalTable" class="optionButtons">
+            <br><hr><br>
+            <h2>Digital Games</h2>
+
+            <table id="digitalTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Game ID</th>
+                        <th>Title</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="deletion" class="optionButtons">
+            <br><hr><br>
+            <h2>Delete Game</h2>
+            <form id="deleteGame">
+                Game ID to be deleted: <input type = "text" id = "deleteGameID" placeholder = "Enter Game ID" required> <br> <br>
+
+                <button type = "submit"> delete game </button>
+            </form>
+            <div id="deleteGameResultMsg"></div>
+            
+        </div>
 
 
+
+
+    </div>
+
+     <!-- ========================================================================= -->
 
 
     <br><hr><br>
     <!-- Show 'Demotable'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Games Table</h2>
+    <h2>Games Table</h2>
     <table id="demotable" border="1">
         <thead>
             <tr>
@@ -69,55 +200,9 @@
     <button id="clearFilter"> Clear Filter </button>
     <div id="selectionResultMsg"></div>
 
-    <br><hr><br>
-    <!-- Show 'Join Expansions Table'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Game Expansions</h2>
 
-    <table id="expansionTable" border="1">
-        <thead>
-            <tr>
-                <th>Game ID</th>
-                <th>Title</th>
-                <th>Participants</th>
-                <th>Mechanics</th>
-                <th>Version Name</th>
-                <th>Release Year</th>
-                <th>Price</th>
-                <th>Rating</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-    <select id = "joinAttr">
-        <option value="g.title"> Game Title </option>
-        <option value="e.versionName"> Game Version </option>
-        <option value="e.releaseYear"> Release Year </option>
-    </select>
 
-    <select id="joinOp">
-        <option value="=">=</option>
-        <option value="LIKE">LIKE</option>
-    </select>
- 
-    <input type = "text" id="joinBy" placeholder = "Enter join condition">
-    <button id="joinFilter"> Join </button>
-    <div id="joinResultMsg"></div>
-
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <h2>Show Digital Game Table</h2>
-    <table id="digitalTable" border="1">
-        <thead>
-            <tr>
-                <th>Game ID</th>
-                <th>Title</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+     <!-- ========================================================================= -->
 
     <br><hr><br>
 
@@ -129,58 +214,9 @@
 
 
     <br><hr><br> <!-- ========================================================================= -->
-
-    <h2> Insert Values into DemoTable </h2>
-    <form id="insertDemotable">
-        Game ID: <input type="text" id="insertId" placeholder="Enter Game ID" required> <br><br>
-        Title: <input type="text" id="insertTitle" placeholder="Enter Title" maxlength="255" required> <br><br>
-        Participants: <input type="number" id="insertParticipants" placeholder="Enter Max Participants"> <br><br>
-        Mechanics: <input type="text" id="insertMechanics" placeholder="Enter Mechanics" maxlength="255"> <br><br>
-
-        <button type="submit"> insert </button> <br>
-    </form>
-    <div id="insertResultMsg"></div>
-
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <!-- add for insertion into digital(has foreign key) -->
-    <h2> Insert Values into Digital Game </h2>
-
-    <form id="insertDigital">
-       Game ID: <input type = "text" id = "insertDigitalID" placeholder = "Enter Digital Game ID" required> <br> <br>
-
-        <button type="submit"> insert digital game </button> <br>
-    </form>
-    <div id="insertDigitalResultMsg"></div>
-
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <h2>Delete Game</h2>
-    <form id="deleteGame">
-        Game ID to be deleted: <input type = "text" id = "deleteGameID" placeholder = "Enter Game ID" required> <br> <br>
-
-        <button type = "submit"> delete game </button>
-    </form>
-    <div id="deleteGameResultMsg"></div>
-    <br><hr><br>
-
-    <h2>Update Title in DemoTable</h2>
-    <p>The values are case sensitive and if you enter in the wrong case, the update statement will not do anything.</p>
-    <form id="updataNameDemotable">
-        Game ID: <input type="text" id="updateGameID" placeholder="Enter Game ID" required> <br><br>
-        New Title: <input type="text" id="updateNewTitle" placeholder="Enter New Title" maxlength="255"> <br><br>
-
-        Participants Number: <input type="number" id="updateParNum" placeholder="Enter new participant number"> <br><br>
-        Mechanics: <input type="text" id="updateMechanics" placeholder="Enter new mechanics" maxlength="255"> <br><br>
-        <button type="submit"> Update </button> <br>
-    </form>
-    <!-- A placeholder to display messages related to the update operation. -->
-    <div id="updateNameResultMsg"></div>
-
-    <br><hr><br> <!-- ========================================================================= -->
     
 
-    <h2>Count the Tuples in DemoTable</h2>
+    <h2>Count Games</h2>
     <button id="countDemotable"> count </button> <br><br>
     <!-- A placeholder to display the count result. -->
     <div id="countResultMsg"></div> <br>

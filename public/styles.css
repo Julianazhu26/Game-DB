@@ -5,12 +5,12 @@ body {
     max-width: 800px;
     margin: auto;
     line-height: 1.6;
-    background-color: #fffef5f9;
+    background-color: #fcc4b5;
     color: #313131;
 }
 
 hr {
-    border-top: 2px solid rgb(44, 51, 62);
+    border-top: 2px solid rgb(179, 65, 16);
     margin: auto;
 }
 
@@ -43,7 +43,7 @@ tr:hover {
 }
 
 button {
-    background-color: rgb(32, 107, 227);
+    background-color: rgb(48, 62, 51);
     color: #fff;
     padding: 10px 20px;
     font-size: 16px;
@@ -59,7 +59,7 @@ button:hover {
 }
 
 button:active {
-    background-color: rgb(12, 67, 187);
+    background-color: rgb(54, 88, 61);
 }
 
 /* INPUT STYLES */
@@ -83,4 +83,23 @@ input::placeholder, textarea::placeholder {
 .loading-gif {
     height: 1em;
     vertical-align: middle;
+}
+
+h2, h3 {
+    color: #000000;
+    text-align: center;
+    font-family: "Titan One", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+}
+
+.optionButtons{
+    display: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
 }
