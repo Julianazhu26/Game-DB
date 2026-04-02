@@ -254,6 +254,44 @@ async function projectGame(attributes) {
     
 }
 
+//selection
+async function selectGames(searchConditions) {
+    return await withOracleDB(async (connection) => {
+    const vars = {};
+    const where = [];
+    useConditions = searchConditions.filter(c => c.value && c.value.trim() !== "");
+    useConditions.forEach((cond, k) => {
+        const key = `val${k}`;
+        where.push(`${cond.attr} ${cond.op} :${key}`);
+
+        if (cond.attr === "participantsNum") {
+            vars[key] = Number(cond.value);
+        } else {
+            vars[key] = cond.op === "LIKE"
+            ? `%${cond.value}%` : cond.value;
+        }
+
+        if (k !== useConditions.length-1 && cond.logic) {
+            where.push(cond.logic);
+        }
+    });
+
+    let query =  "SELECT * FROM Games";
+    if (where.length > 0) {
+        query += " WHERE " + where.join(" ");
+    }
+    console.log(query, vars);
+
+    const result = await connection.execute(query, vars);
+    return result.rows;
+    }).catch((err) => {
+        //updated
+        console.error(err);
+        return false;
+    });
+    
+}
+
 
 
 module.exports = {
@@ -270,5 +308,7 @@ module.exports = {
     //delete
     deleteGame,
     //projection
-    projectGame
+    projectGame,
+    //selection
+    selectGames
 };

@@ -327,6 +327,81 @@ async function projectGame(event) {
     }
 }
 
+// helper function for selection
+function addCondition() {
+    const filt = document.getElementById("filters");
+    const div = document.createElement('div');
+    div.className = "filter-row";
+    div.innerHTML = `
+        <select class = "attr">
+            <option value = "title"> Title </option>
+            <option value = "participantsNum"> Participants </option>
+            <option value = "mechanics"> Mechanics </option>
+        </select>
+
+        <select class = "op">
+            <option value="="> = </option>
+            <option value="<"> < </option>
+            <option value=">"> > </option>
+            <option value="LIKE"> Like </option>
+        </select>
+        
+        <input class = "value" type = "text" placeholder = "Enter attribute value">
+        <select class = "logic">
+            <option value = "AND"> + AND </option>
+            <option value = "OR"> + OR </option>
+        </select>`;
+        filt.appendChild(div);
+}
+
+async function selectGames() {
+    const rows = document.querySelectorAll("#filters .filter-row");
+
+    const searchConditions = [];
+
+    rows.forEach((row, index) => {
+        const value = row.querySelector('.value').value.trim();
+        if (!value) return;
+        const attr = row.querySelector('.attr').value;
+        const op = row.querySelector('.op').value;
+        const logic = index < rows.length - 1 ? row.querySelector('.logic').value : null;
+
+        searchConditions.push({
+            attr, op, value, logic
+        });
+    });
+
+    const response = await fetch("/select-game", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            searchConditions
+        })
+    });
+
+    const responseData = await response.json();
+    const table = document.querySelector("#demotable tbody");
+    table.innerHTML = "";
+    const messageElement = document.getElementById("selectionResultMsg");
+    if (responseData.success) {
+        table.innerHTML = "";
+        responseData.data.forEach(row => {
+            const elm = table.insertRow();
+            row.forEach((dat, i) => {
+                const obs = elm.insertCell(i);
+                obs.textContent = dat;
+            });
+        })
+    } else {
+        messageElement.textContent = "Search failed!";
+        messageElement.style.color = "red";
+    }
+
+
+}
+
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
@@ -345,6 +420,9 @@ window.onload = function() {
      document.getElementById("deleteGame").addEventListener("submit", deleteGame);
      //projection
      document.getElementById("projectionGame").addEventListener("submit", projectGame);
+    //selection
+     document.getElementById("filterBy").addEventListener("click", addCondition);
+     document.getElementById("selectButton").addEventListener("click", selectGames);
 
 };
 

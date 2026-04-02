@@ -111,5 +111,17 @@ router.post('/project-game', async (req, res) => {
     }
 });
 
+//selection
+router.post('/select-game', async (req, res) => {
+    const { searchConditions } = req.body;
+    const selectionResult = await appService.selectGames(searchConditions);
+
+    if (selectionResult) {
+        res.json({ success: true, data: selectionResult});
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 
 module.exports = router;
