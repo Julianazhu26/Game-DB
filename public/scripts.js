@@ -442,6 +442,7 @@ async function joinExpansion() {
         });
         
         messageElement.textContent = `Join completed!`;
+        fetchTableData()
     } else {
         messageElement.textContent = "Join failed!";
     }
@@ -462,6 +463,58 @@ function showSection(id) {
     }
 
     );
+}
+
+async function fetchPlayers() {
+    const tableElement = document.getElementById('playerTable');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/playerTable', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const demotableContent = responseData.data;
+
+    // Always clear old, already fetched data before new fetching process.
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    demotableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+}
+
+async function playtimeCalc(group) {
+    const response = await fetch(`/aggregate-groupby/${group}`,
+   { method: 'GET'});
+    const responseData  = await response.json();
+
+    const table = document.querySelector("#playtimeTable tbody");
+    table.innerHTML = "";
+    const messageElement = document.getElementById("playtimeResultMsg");
+    if (responseData.success ) {
+        table.innerHTML = "";
+        responseData.data.forEach(row => {
+            const elm = table.insertRow();
+            row.forEach((dat, i) => {
+                const obs = elm.insertCell(i);
+                obs.textContent = dat;
+            });
+        });
+        messageElement.textContent = "Calculation completed!";
+        messageElement.style.color = "green";
+
+
+} else {
+    messageElement.textContent = "Calculation failed!";
+    messageElement.style.color = "red";
+}
 }
 
 
@@ -490,12 +543,16 @@ window.onload = function() {
      //join
      document.getElementById("joinFilter").addEventListener("click", joinExpansion);
 
+    // group by
+    document.getElementById("groupPlayer").addEventListener("click", () => playtimeCalc("player"));
+    document.getElementById("groupGame").addEventListener("click", () => playtimeCalc("game"));
      // UI sections
      document.getElementById("filtersAndExpansion").addEventListener("click", () => showSection(["projectionSection", "joinSection"]));
      document.getElementById("inserting").addEventListener("click", () => showSection(["insertSection", "insertDigSection"]));
      document.getElementById("updating").addEventListener("click", () => showSection(["updateSection"]));
-     document.getElementById("table").addEventListener("click", () => showSection(["digitalTable"]));
+     document.getElementById("table").addEventListener("click", () => showSection(["digitalSection"]));
      document.getElementById("deleting").addEventListener("click", () => showSection(["deletion"]));
+     document.getElementById("playing").addEventListener("click", () => showSection(["playtimeCalcs"]));
 };
 
 // General function to refresh the displayed table data. 
@@ -503,5 +560,6 @@ window.onload = function() {
 function fetchTableData() {
     fetchAndDisplayUsers();
     fetchDigitalTable();
+    fetchPlayers();
 }
 

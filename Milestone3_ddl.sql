@@ -6,10 +6,12 @@ DROP TABLE Requires;
 DROP TABLE Provides;
 DROP TABLE Hires;
 DROP TABLE Rates;
-DROP TABLE Players2;
-DROP TABLE Players1;
-DROP TABLE Players3;
 DROP TABLE PlaySessions;
+DROP TABLE Players;
+DROP TABLE PlaySessionPlayers;
+-- DROP TABLE Players2;
+-- DROP TABLE Players1;
+-- DROP TABLE Players3;
 DROP TABLE Critics2;
 DROP TABLE Critics1;
 DROP TABLE Critics3;
@@ -124,36 +126,48 @@ CREATE TABLE Critics2 (
     FOREIGN KEY (socialMediaHandle) REFERENCES Critics1(socialMediaHandle)
 );
 
+CREATE TABLE Players (
+    playerID VARCHAR(255) PRIMARY KEY,
+    playerName VARCHAR(255),
+    playerDOB DATE,
+    playerSocial VARCHAR(255)
+);
+
+
 CREATE TABLE PlaySessions (
     sessionID VARCHAR(255),
+    gameID VARCHAR(255),
+    playerID VARCHAR(255),
     sessionLocation VARCHAR(255),
     sessionPlaytime INTEGER, 
     sessionDate DATE, 
     sessionScore INTEGER,
-    PRIMARY KEY (sessionID)
+    PRIMARY KEY (sessionID),
+    FOREIGN KEY (gameID) REFERENCES Games(gameID),
+    FOREIGN KEY (playerID) REFERENCES Players(playerID)
 );
 
-CREATE TABLE Players1 (
-    sessionID VARCHAR(255),
-    playerID VARCHAR(255),
-    playerSocial VARCHAR(255), 
-    PRIMARY KEY (sessionID, playerID)
-);
+-- CREATE TABLE Players1 (
+--     sessionID VARCHAR(255),
+--     playerID VARCHAR(255),
+--     playerSocial VARCHAR(255), 
+--     PRIMARY KEY (sessionID, playerID)
+-- );
 
-CREATE TABLE Players2 (
-    sessionID VARCHAR(255),
-    playerID VARCHAR(255),
-    playerDOB DATE, 
-    PRIMARY KEY (sessionID, playerID),
-    FOREIGN KEY (sessionID, playerID) REFERENCES Players1(sessionID, playerID) ON DELETE CASCADE
-);
+-- CREATE TABLE Players2 (
+--     sessionID VARCHAR(255),
+--     playerID VARCHAR(255),
+--     playerDOB DATE, 
+--     PRIMARY KEY (sessionID, playerID),
+--     FOREIGN KEY (sessionID, playerID) REFERENCES Players1(sessionID, playerID) ON DELETE CASCADE
+-- );
 
-CREATE TABLE Players3 (
-    playerSocial VARCHAR(255),
-    playerDOB DATE,
-    playerName VARCHAR(255), 
-    PRIMARY KEY (playerSocial, playerDOB)
-);
+-- CREATE TABLE Players3 (
+--     playerSocial VARCHAR(255),
+--     playerDOB DATE,
+--     playerName VARCHAR(255), 
+--     PRIMARY KEY (playerSocial, playerDOB)
+-- );
 
 CREATE TABLE Rates (
     gameID VARCHAR(255),
@@ -224,6 +238,14 @@ CREATE TABLE NonDigitalMaterials (
     FOREIGN KEY (materialID, materialProducer) REFERENCES Materials(materialID, materialProducer)
 );
 
+CREATE TABLE PlaySessionPlayers (
+    sessionID VARCHAR(255),
+    playerID VARCHAR(255),
+    PRIMARY KEY (sessionID, playerID),
+    FOREIGN KEY (sessionID) REFERENCES PlaySessions(sessionID) ON DELETE CASCADE,
+    FOREIGN KEY (playerID) REFERENCES Players(playerID) ON DELETE CASCADE
+);
+
 insert into Developers values('WildCards', '123 Vancouver', 100000, 2017);
 insert into Developers values('StudioC', '301 Seoul', 200000, 2012);
 insert into Developers values('Snails', '9012 SA', 30000, 2011);
@@ -276,10 +298,18 @@ insert into Critics1 values('myAccount2', 'Needs optimization, way too costly an
 insert into Critics2 values('myAccount1', 18);
 insert into Critics2 values('myAccount2', 16);
 
-insert into PlaySessions values('1234-5678-1234', 'Vancouver', 136, TO_DATE('2026-01-04', 'YYYY-MM-DD'), 30);
 
-insert into Players1 values('1234-5678-1234', '574883TGC', 'gamergame32');
+insert into Players values('574883TGC', 'John Smith', TO_DATE('2005-01-01', 'YYYY-MM-DD'), 'gamergame32');
+insert into Players values('659831TGC', 'Jane Smith', TO_DATE('2002-04-19', 'YYYY-MM-DD'), 'mygameacc11');
 
-insert into Players2 values('1234-5678-1234', '574883TGC', TO_DATE('2004-03-20', 'YYYY-MM-DD'));
+insert into PlaySessions values('1234-5678-1234', '1004-234-5678', '574883TGC', 'Vancouver', 136, TO_DATE('2026-01-04', 'YYYY-MM-DD'), 30);
+insert into PlaySessions values('4567-5678-9999', '1004-234-5678', '659831TGC', 'Chilliwack', 81, TO_DATE('2026-01-05', 'YYYY-MM-DD'), 10);
+insert into PlaySessions values('7777-1832-6498', '1001-234-5678', '574883TGC', 'Vancouver', 119, TO_DATE('2026-01-05', 'YYYY-MM-DD'), 33);
 
-insert into Players3 values('gamergame32', TO_DATE('2004-03-20', 'YYYY-MM-DD'), 'John Smith');
+
+
+-- insert into Players1 values('1234-5678-1234', '574883TGC', 'gamergame32');
+
+-- insert into Players2 values('1234-5678-1234', '574883TGC', TO_DATE('2004-03-20', 'YYYY-MM-DD'));
+
+-- insert into Players3 values('gamergame32', TO_DATE('2004-03-20', 'YYYY-MM-DD'), 'John Smith');

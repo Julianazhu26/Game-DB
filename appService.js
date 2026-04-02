@@ -167,6 +167,18 @@ async function insertDigital(gameId) {
     });
 }
 
+//insert player table
+async function fetchPlayers() {
+    return await withOracleDB(async (connection) => {
+
+        const result = await connection.execute('SELECT playerID, playerName, playerDOB, playerSocial FROM Players');
+        return result.rows;
+    }).catch((err) => {
+        console.error(err);
+        return [];
+    });
+}
+
 async function updateNameDemotable(id, change) {
     return await withOracleDB(async (connection) => {
         const set = [];
@@ -316,6 +328,39 @@ async function joinExpansion(attr, op, filter) {
     });
 }
 
+async function playtimeCalc(group) {
+    return await withOracleDB(async (connection) => {
+        let query = "";
+        if (group === "player") {
+            query = `SELECT p.playerName,
+                        MIN(s.sessionPlaytime) as minTime,
+                        AVG(s.sessionPlaytime) as avgTime,
+                        MAX(s.sessionPlaytime) as maxtime
+                    FROM Players p
+                    JOIN PlaySessions s ON s.playerID = p.playerID
+                    GROUP BY p.playerName`;
+
+            
+        } else if (group === "game") {
+            query = `SELECT g.title,
+                        MIN(s.sessionPlaytime) as minTime,
+                        AVG(s.sessionPlaytime) as avgTime,
+                        MAX(s.sessionPlaytime) as maxtime
+                    FROM Games g
+                    JOIN PlaySessions s ON s.gameID = g.gameID
+                    GROUP BY g.title`;
+        } else {
+            throw new Error("Invalid entry");
+        }
+        const result = await connection.execute(query);
+        return result.rows;
+    }).catch((err) => {
+        console.error(err);
+        return false;
+    });
+}
+
+
 
 module.exports = {
     testOracleConnection,
@@ -335,5 +380,8 @@ module.exports = {
     //selection
     selectGames,
     //join
-    joinExpansion
+    joinExpansion,
+    //group by aggregation
+    fetchPlayers,
+    playtimeCalc
 };

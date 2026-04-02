@@ -33,6 +33,7 @@
         <button id="updating">Update Data</button>
         <button id="table">Show Digital Games</button>
         <button id="deleting">Delete Data</button>
+        <button id="playing">View Playtimes</button>
     </div> 
 
     <div id = "container">
@@ -141,7 +142,7 @@
             <div id="updateNameResultMsg"></div>
         </div>
 
-        <div id="digitalTable" class="optionButtons">
+        <div id="digitalSection" class="optionButtons">
             <br><hr><br>
             <h2>Digital Games</h2>
 
@@ -167,6 +168,28 @@
             </form>
             <div id="deleteGameResultMsg"></div>
             
+        </div>
+
+        <div id="playtimeCalcs" class="optionButtons">
+            <br><hr><br>
+            <h2>Playtime Calculations</h2>
+            <table id="playtimeTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Player/Game Name</th>
+                        <th>Min Playtime</th>
+                        <th>Average Playtime</th>
+                        <th>Max Playtime</th>
+                    
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <br>
+            <button id = "groupPlayer"> Group By Player </button>
+            <button id="groupGame"> Group By Game </button>
+            <div id="playtimeResultMsg"></div>
         </div>
 
 
@@ -199,6 +222,27 @@
     <button id="selectButton"> Search </button>
     <button id="clearFilter"> Clear Filter </button>
     <div id="selectionResultMsg"></div>
+
+
+ <!-- ========================================================================= -->
+
+
+ <br><hr><br>
+ <!-- Show Player table. 
+     Data will be fetched and inserted here dynamically using JavaScript. -->
+ <h2>Player Table</h2>
+ <table id="playerTable" border="1">
+     <thead>
+         <tr>
+             <th>Player ID</th>
+             <th>Name</th>
+             <th>Date of Birth</th>
+             <th>Social</th>
+         </tr>
+     </thead>
+     <tbody>
+     </tbody>
+ </table>
 
 
 

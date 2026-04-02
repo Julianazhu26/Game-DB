@@ -46,6 +46,7 @@ router.post("/insert-demotable", async (req, res) => {
     }
 });
 
+
 //insertion for digital 
 router.post("/insert-digital", async (req, res) => {
     const { gameId } = req.body;
@@ -135,5 +136,29 @@ router.post('/join-expansion', async (req, res) => {
     }
 });
 
+// fetch players
+router.get('/playerTable', async (req,res) => {
+    const tableContent = await appService.fetchPlayers();
+    res.json({data: tableContent});
+});
+
+//group by aggregation
+router.get('/aggregate-groupby/:group', async (req, res) => {
+    const group = req.params.group;
+    const agg = await appService.playtimeCalc(group);
+    if (agg) {
+        res.json({ 
+            success: true,  
+            group: group,
+            data: agg
+        });
+    } else {
+        res.status(500).json({ 
+            success: false, 
+            group: group,
+            data: []
+        });
+    }
+});
 
 module.exports = router;
