@@ -354,6 +354,16 @@ function addCondition() {
         filt.appendChild(div);
 }
 
+// function to clear filters and return whole table
+function clearFilter() {
+    const filt = document.getElementById("filters");
+    filt.innerHTML = "";
+    fetchTableData();
+
+    const messageElement = document.getElementById("selectionResultMsg");
+    messageElement.textContent = "Filters cleared!";
+}
+
 async function selectGames() {
     const rows = document.querySelectorAll("#filters .filter-row");
 
@@ -423,6 +433,7 @@ window.onload = function() {
     //selection
      document.getElementById("filterBy").addEventListener("click", addCondition);
      document.getElementById("selectButton").addEventListener("click", selectGames);
+     document.getElementById("clearFilter").addEventListener("click", clearFilter);
 
 };
 
