@@ -1,3 +1,31 @@
+-- DROP TABLE NonDigitalMaterials;
+-- DROP TABLE DevelopGames;
+-- DROP TABLE Sells;
+-- DROP TABLE Has;
+-- DROP TABLE Requires;
+-- DROP TABLE Provides;
+-- DROP TABLE Hires;
+-- DROP TABLE Rates;
+-- DROP TABLE PlaySessions;
+-- DROP TABLE Players;
+-- DROP TABLE PlaySessionPlayers;
+-- -- DROP TABLE Players2;
+-- -- DROP TABLE Players1;
+-- -- DROP TABLE Players3;
+-- DROP TABLE Critics2;
+-- DROP TABLE Critics1;
+-- DROP TABLE Critics3;
+-- DROP TABLE ExpansionsGames;
+-- DROP TABLE Digital;
+-- DROP TABLE NonDigital;
+-- DROP TABLE Games;
+-- DROP TABLE Materials;
+-- DROP TABLE Platform2;
+-- DROP TABLE Platform1;
+-- DROP TABLE Platform3;
+-- DROP TABLE VisualArtists;
+-- DROP TABLE Developers CASCADE CONSTRAINTS;
+DROP TABLE PlaySessionPlayers;
 DROP TABLE NonDigitalMaterials;
 DROP TABLE DevelopGames;
 DROP TABLE Sells;
@@ -7,26 +35,20 @@ DROP TABLE Provides;
 DROP TABLE Hires;
 DROP TABLE Rates;
 DROP TABLE PlaySessions;
-DROP TABLE Players;
-DROP TABLE PlaySessionPlayers;
--- DROP TABLE Players2;
--- DROP TABLE Players1;
--- DROP TABLE Players3;
-DROP TABLE Critics2;
-DROP TABLE Critics1;
-DROP TABLE Critics3;
 DROP TABLE ExpansionsGames;
 DROP TABLE Digital;
 DROP TABLE NonDigital;
-DROP TABLE Games;
-DROP TABLE Materials;
+DROP TABLE Critics2;
+DROP TABLE Critics1;
 DROP TABLE Platform2;
+DROP TABLE Games;
+DROP TABLE Players;
+DROP TABLE Materials;
+DROP TABLE Critics3;
 DROP TABLE Platform1;
 DROP TABLE Platform3;
 DROP TABLE VisualArtists;
-DROP TABLE Developers CASCADE CONSTRAINTS;
-
-
+DROP TABLE Developers;
 
 
 
