@@ -382,6 +382,31 @@ async function havingAvgPlaytime(avgTime) {
     });
 }
 
+//nest aggregation with group by 
+async function nestedAgg() {
+    return await withOracleDB(async (connection) => {
+        // let query = "";
+
+        const result = await connection.execute(`
+            SELECT g.title, AVG(s.sessionPlaytime)
+            FROM GAMES g
+            JOIN PlaySessions s ON g.gameID = s.gameID
+            GROUP BY g.title
+            HAVING AVG(s.sessionPlaytime) = (
+                    SELECT MAX(AVG(s2.sessionPlaytime))
+                    FROM PlaySessions s2
+                    GROUP BY s2.gameID)`
+        
+        );
+
+        return result.rows;
+    }).catch((err) => {
+        console.error("Error in filtering", err);
+        return false;
+    });
+}
+
+
 
 
 
@@ -408,5 +433,7 @@ module.exports = {
     fetchPlayers,
     playtimeCalc,
     //having aggregation
-    havingAvgPlaytime
+    havingAvgPlaytime,
+    //nested aggregation
+    nestedAgg
 };

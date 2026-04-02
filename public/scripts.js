@@ -213,6 +213,7 @@ async function updateNameDemotable(event) {
 // Modify the function accordingly if using different aggregate functions or procedures.
 async function countDemotable() {
     
+    
     const response = await fetch("/count-demotable", {
         method: 'GET'
     });
@@ -557,6 +558,45 @@ async function fetchHaving() {
 }
 }
 
+//nested aggregation 
+async function fetchNested() {
+    
+    //from html 
+    // const frontTime = document.getElementById('time').value;
+    const messageElement = document.getElementById("nestedResultMsg");
+
+    const response = await fetch("/aggregate-nested", {
+        method: 'GET',
+        // headers: {
+        //     'Content-Type': 'application/json'
+        // },
+        // body: JSON.stringify({
+        //     avgTime : frontTime
+        // })
+    });
+
+    const responseData  = await response.json();
+    const table = document.querySelector("#playtimeTable tbody");
+    table.innerHTML = "";
+
+    if (responseData.success ) {
+        table.innerHTML = "";
+        responseData.data.forEach(row => {
+            const elm = table.insertRow();
+            row.forEach(time => {
+                const obs = elm.insertCell();
+                obs.textContent = (typeof time === 'number') ? time.toFixed(2) : time;
+            });
+        });
+        messageElement.textContent = "Game with maximum average playtime found :) ";
+        messageElement.style.color = "green";
+
+
+} else {
+    messageElement.textContent = "Failed to find game with maximum average playtime :(";
+    messageElement.style.color = "red";
+}
+}
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.

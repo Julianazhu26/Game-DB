@@ -180,5 +180,24 @@ router.post('/aggregate-having', async (req, res) => {
     }
 });
 
+//nested aggregation
+router.get('/aggregate-nested', async (req, res) => {
+    // const { avgTime } = req.body;
+    const agg = await appService.nestedAgg();
+    if (agg) {
+        res.json({ 
+            success: true,  
+            // group: group,
+            data: agg
+        });
+    } else {
+        res.status(500).json({ 
+            success: false, 
+            // group: group,
+            message: "Nested Aggregation Failed!"
+        });
+    }
+});
+
 
 module.exports = router;

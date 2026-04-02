@@ -165,7 +165,7 @@ CREATE TABLE PlaySessions (
     sessionDate DATE, 
     sessionScore INTEGER,
     PRIMARY KEY (sessionID),
-    FOREIGN KEY (gameID) REFERENCES Games(gameID),
+    FOREIGN KEY (gameID) REFERENCES Games(gameID) ON DELETE CASCADE,
     FOREIGN KEY (playerID) REFERENCES Players(playerID)
 );
 
