@@ -517,6 +517,46 @@ async function playtimeCalc(group) {
 }
 }
 
+//having aggregation
+async function fetchHaving() {
+    
+    //from html 
+    const frontTime = document.getElementById('time').value;
+    const messageElement = document.getElementById("havingResultMsg");
+
+    const response = await fetch("/aggregate-having", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            avgTime : frontTime
+        })
+    });
+
+    const responseData  = await response.json();
+    const table = document.querySelector("#playtimeTable tbody");
+    table.innerHTML = "";
+
+    if (responseData.success ) {
+        table.innerHTML = "";
+        responseData.data.forEach(row => {
+            const elm = table.insertRow();
+            row.forEach(time => {
+                const obs = elm.insertCell();
+                obs.textContent = (typeof time === 'number') ? time.toFixed(2) : time;
+            });
+        });
+        messageElement.textContent = "Filter by average play time completed!";
+        messageElement.style.color = "green";
+
+
+} else {
+    messageElement.textContent = "Filter by average play time failed!";
+    messageElement.style.color = "red";
+}
+}
+
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.

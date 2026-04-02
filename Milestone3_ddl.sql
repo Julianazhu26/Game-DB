@@ -280,11 +280,19 @@ insert into VisualArtists values('Fuji', TO_DATE('1987-12-12', 'YYYY-MM-DD'), '2
 insert into VisualArtists values('Honeycrisp', TO_DATE('2000-12-03', 'YYYY-MM-DD'), '785-633-0911', 'Photographer', 'HighSchool');
 insert into VisualArtists values('RedDelicious', TO_DATE('1998-11-23', 'YYYY-MM-DD'), '610-442-3400', 'Graphic Designer', 'Bachelor');
 
-insert into Games values('1000-234-1234', 'Monopoly', 8, 'Roll-and-Move');
+insert into Games values('1000-234-1234', 'Monopoly', 8, 'Strategy board game');
 insert into Games values('1001-234-5678', 'Valorant', 10, 'FPS');
 insert into Games values('1002-234-1234', 'Chess', 2, 'Strategy board game');
 insert into Games values('1003-234-1234', 'Scrabble', 4, 'Word game');
 insert into Games values('1004-234-5678', 'CS:GO', 10, 'FPS');
+insert into Games values ('1005-234-5678', 'Among Us', 15, 'Social');
+insert into Games values ('1006-234-5678', 'The Sims 4', 1, 'Simulation');
+insert into Games values ('1007-234-5678', 'Elden Ring', 1, 'RPG');
+insert into Games values ('1008-234-5678', 'Minecraft', 100, 'Sandbox');
+insert into Games values ('1009-234-5678', 'League of Legends', 10, 'MOBA');
+insert into Games values ('1010-234-5678', 'Genshin Impact', 4, 'RPG');
+insert into Games values ('1011-234-5678', 'Star Wars Jedi: Survivor', 1, 'Adventure');
+
 
 insert into ExpansionsGames values('1000-234-1234', 'Picnic Version', 2018, 18.50, 8);
 insert into ExpansionsGames values('1001-234-5678', 'Carnival Version', 2011, 10.99, 10);
@@ -327,6 +335,11 @@ insert into Players values('659831TGC', 'Jane Smith', TO_DATE('2002-04-19', 'YYY
 insert into PlaySessions values('1234-5678-1234', '1004-234-5678', '574883TGC', 'Vancouver', 136, TO_DATE('2026-01-04', 'YYYY-MM-DD'), 30);
 insert into PlaySessions values('4567-5678-9999', '1004-234-5678', '659831TGC', 'Chilliwack', 81, TO_DATE('2026-01-05', 'YYYY-MM-DD'), 10);
 insert into PlaySessions values('7777-1832-6498', '1001-234-5678', '574883TGC', 'Vancouver', 119, TO_DATE('2026-01-05', 'YYYY-MM-DD'), 33);
+insert into PlaySessions values('1235-5678-1234', '1007-234-5678', '659831TGC', 'Richmond', 280, TO_DATE('2026-03-12', 'YYYY-MM-DD'), 4200);
+insert into PlaySessions values('1236-5678-1234', '1005-234-5678', '659831TGC', 'Shanghai', 30, TO_DATE('2026-03-21', 'YYYY-MM-DD'), 8);
+insert into PlaySessions values('1237-5678-1234', '1005-234-5678', '574883TGC', 'Seol', 20, TO_DATE('2026-03-20', 'YYYY-MM-DD'), 5);
+insert into PlaySessions values('1238-5678-1234', '1008-234-5678', '574883TGC', 'Burnaby', 150, TO_DATE('2026-03-15', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1239-5678-1234', '1008-234-5678', '659831TGC', 'Online', 420, TO_DATE('2026-03-18', 'YYYY-MM-DD'), 0);
 
 
 

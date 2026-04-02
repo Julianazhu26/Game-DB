@@ -360,6 +360,29 @@ async function playtimeCalc(group) {
     });
 }
 
+// aggregation with having(doing this on average playtime)
+async function havingAvgPlaytime(avgTime) {
+    return await withOracleDB(async (connection) => {
+        // let query = "";
+
+        const result = await connection.execute(`
+            SELECT g.title, MIN(sessionPlaytime),  AVG(s.sessionPlaytime), MAX(sessionPlaytime)
+            FROM Games g
+            INNER JOIN PlaySessions s ON g.gameID = s.gameID
+            GROUP BY g.title
+            HAVING AVG(s.sessionPlaytime) > :avgTime`,
+            { avgTime: Number(avgTime) }
+        
+        );
+
+        return result.rows;
+    }).catch((err) => {
+        console.error("Error in filtering", err);
+        return false;
+    });
+}
+
+
 
 
 module.exports = {
@@ -383,5 +406,7 @@ module.exports = {
     joinExpansion,
     //group by aggregation
     fetchPlayers,
-    playtimeCalc
+    playtimeCalc,
+    //having aggregation
+    havingAvgPlaytime
 };

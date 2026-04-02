@@ -161,4 +161,24 @@ router.get('/aggregate-groupby/:group', async (req, res) => {
     }
 });
 
+//having aggregation
+router.post('/aggregate-having', async (req, res) => {
+    const { avgTime } = req.body;
+    const agg = await appService.havingAvgPlaytime(avgTime);
+    if (agg) {
+        res.json({ 
+            success: true,  
+            // group: group,
+            data: agg
+        });
+    } else {
+        res.status(500).json({ 
+            success: false, 
+            // group: group,
+            data: []
+        });
+    }
+});
+
+
 module.exports = router;

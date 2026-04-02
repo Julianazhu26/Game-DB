@@ -171,7 +171,7 @@
         </div>
 
         <div id="playtimeCalcs" class="optionButtons">
-            <br><hr><br>
+            <br><hr><br>   
             <h2>Playtime Calculations</h2>
             <table id="playtimeTable" border="1">
                 <thead>
@@ -189,8 +189,19 @@
             <br>
             <button id = "groupPlayer"> Group By Player </button>
             <button id="groupGame"> Group By Game </button>
+
+
+            <div>
+                Filter games with a minimum average playtime
+                <input type = "number" id = "time" value = "30">
+                <button id = "having" onclick = "fetchHaving()"> Filter </button>
+            </div>
+
+
             <div id="playtimeResultMsg"></div>
+            <div id = "havingResultMsg"></div>
         </div>
+
 
 
 
