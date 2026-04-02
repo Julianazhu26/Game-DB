@@ -292,6 +292,29 @@ async function selectGames(searchConditions) {
     
 }
 
+async function joinExpansion(attr, op, filter) {
+    return await withOracleDB(async (connection) => {
+        const key = "val";
+        const vars = {};
+        // if (!attr) throw new Error("undefined attr");
+        if (attr.includes("releaseYear")) {
+            vars[key] = Number(filter);
+        } else {
+            vars[key]= op === "LIKE" ? `%${filter}%` : filter;
+        }
+        const query = `SELECT g.gameID, g.title, g.participantsNum, g.mechanics, 
+        e.versionName, e.releaseYear, e.expansionprice, e.expansionRating
+            FROM Games g
+            JOIN ExpansionsGames e ON g.gameID = e.gameID
+            WHERE ${attr} ${op} :${key}`;
+
+        const result = await connection.execute(query,vars);
+        return result.rows;
+    }).catch((err) => {
+        console.error(err);
+        return false;
+    });
+}
 
 
 module.exports = {
@@ -310,5 +333,7 @@ module.exports = {
     //projection
     projectGame,
     //selection
-    selectGames
+    selectGames,
+    //join
+    joinExpansion
 };

@@ -87,6 +87,7 @@ async function fetchDigitalTable() {
     });
 }
 
+
 // This function resets or initializes the demotable.
 async function resetDemotable() {
     const response = await fetch("/initiate-demotable", {
@@ -412,6 +413,40 @@ async function selectGames() {
 
 }
 
+async function joinExpansion() {
+    const filter = document.getElementById('joinBy').value;
+    const attr = document.getElementById('joinAttr').value;
+    const op = document.getElementById('joinOp').value;
+
+    const response = await fetch("/join-expansion", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            attr, op, filter
+        })
+    });
+
+    const responseData = await response.json();
+    const table = document.querySelector("#expansionTable tbody");
+    const messageElement = document.getElementById('joinResultMsg');
+    table.innerHTML = "";
+    if (responseData.success ) {
+        responseData.data.forEach(row => {
+            const elm = table.insertRow();
+            row.forEach((dat, i) => {
+                const obs = elm.insertCell(i);
+                obs.textContent = dat;
+            });
+        });
+        
+        messageElement.textContent = `Join completed!`;
+    } else {
+        messageElement.textContent = "Join failed!";
+    }
+}
+
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
@@ -435,6 +470,8 @@ window.onload = function() {
      document.getElementById("selectButton").addEventListener("click", selectGames);
      document.getElementById("clearFilter").addEventListener("click", clearFilter);
 
+     //join
+     document.getElementById("joinFilter").addEventListener("click", joinExpansion);
 };
 
 // General function to refresh the displayed table data. 

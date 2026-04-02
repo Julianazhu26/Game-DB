@@ -123,5 +123,17 @@ router.post('/select-game', async (req, res) => {
     }
 });
 
+//join
+router.post('/join-expansion', async (req, res) => {
+    const { attr, op, filter } = req.body;
+    const joinRes = await appService.joinExpansion(attr, op, filter);
+
+    if (joinRes) {
+        res.json({ success: true, data: joinRes});
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 
 module.exports = router;
