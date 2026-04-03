@@ -72,7 +72,7 @@ CREATE TABLE VisualArtists (
 
 CREATE TABLE Games (
     gameID VARCHAR(255),
-    title VARCHAR(255),
+    title VARCHAR(255) UNIQUE,
     participantsNum INTEGER, 
     mechanics VARCHAR(255), 
     PRIMARY KEY (gameID)

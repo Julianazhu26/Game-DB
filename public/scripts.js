@@ -136,7 +136,7 @@ async function insertDemotable(event) {
         messageElement.textContent = "Data inserted successfully!";
         fetchTableData();
     } else {
-        messageElement.textContent = "Error inserting data!";
+        messageElement.textContent = "Error inserting data, please check that the game ID or title doesn't already exist!";
     }
 }
 
@@ -223,9 +223,9 @@ async function countDemotable() {
 
     if (responseData.success) {
         const tupleCount = responseData.count;
-        messageElement.textContent = `The number of tuples in demotable: ${tupleCount}`;
+        messageElement.textContent = `You have ${tupleCount} Games!`;
     } else {
-        alert("Error in count demotable!");
+        alert("Error in count games!");
     }
 }
 
@@ -254,7 +254,7 @@ async function deleteGame(event) {
         messageElement.textContent = `This game has been deleted!`;
         fetchTableData();
     } else {
-        messageElement.textContent = "Error deleting game!";
+        messageElement.textContent = "Error deleting game! Are you sure this game ID exists?";
     }
 }
 
@@ -508,12 +508,12 @@ async function playtimeCalc(group) {
                 obs.textContent = dat;
             });
         });
-        messageElement.textContent = "Calculation completed!";
+        messageElement.textContent = "Successful grouping!";
         messageElement.style.color = "green";
 
 
 } else {
-    messageElement.textContent = "Calculation failed!";
+    messageElement.textContent = "Failed to group!";
     messageElement.style.color = "red";
 }
 }
