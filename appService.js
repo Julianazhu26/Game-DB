@@ -406,6 +406,32 @@ async function nestedAgg() {
     });
 }
 
+// division
+async function division() {
+    return await withOracleDB(async (connection) => {
+
+        const result = await connection.execute(`
+            SELECT p.playerID, p.playerName
+            FROM Players p
+            WHERE NOT EXISTS (
+                SELECT g.gameID
+                FROM Games g
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM PlaySessions s
+                    WHERE p.playerID = s.playerID
+                    AND s.gameID = g.gameID)
+                    )`
+        
+        );
+
+        return result.rows;
+    }).catch((err) => {
+        console.error("Error in division", err);
+        return false;
+    });
+}
+
 
 
 
@@ -435,5 +461,6 @@ module.exports = {
     //having aggregation
     havingAvgPlaytime,
     //nested aggregation
-    nestedAgg
+    nestedAgg,
+    division
 };

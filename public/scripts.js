@@ -598,6 +598,38 @@ async function fetchNested() {
 }
 }
 
+//division
+async function division() {
+    
+    const messageElement = document.getElementById("divisionResultMsg");
+
+    const response = await fetch("/division", {
+        method: 'GET',
+    });
+
+    const responseData  = await response.json();
+    const table = document.querySelector("#divisionTable tbody");
+    table.innerHTML = "";
+
+    if (responseData.success ) {
+        table.innerHTML = "";
+        responseData.data.forEach(row => {
+            const elm = table.insertRow();
+            row.forEach((dat, i )=> {
+                const obs = elm.insertCell(i);
+                obs.textContent = dat;
+            });
+        });
+        messageElement.textContent = "Division completed :)";
+        messageElement.style.color = "green";
+
+
+} else {
+    messageElement.textContent = "Division failed :(";
+    messageElement.style.color = "red";
+}
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -626,13 +658,17 @@ window.onload = function() {
     // group by
     document.getElementById("groupPlayer").addEventListener("click", () => playtimeCalc("player"));
     document.getElementById("groupGame").addEventListener("click", () => playtimeCalc("game"));
+
+    // division
+    document.getElementById("divisionButton").addEventListener("click", division);
      // UI sections
-     document.getElementById("filtersAndExpansion").addEventListener("click", () => showSection(["projectionSection", "joinSection"]));
+     document.getElementById("filtersAndExpansion").addEventListener("click", () => showSection(["projectionSection", "joinSection", "divisionSection"]));
      document.getElementById("inserting").addEventListener("click", () => showSection(["insertSection", "insertDigSection"]));
      document.getElementById("updating").addEventListener("click", () => showSection(["updateSection"]));
      document.getElementById("table").addEventListener("click", () => showSection(["digitalSection"]));
      document.getElementById("deleting").addEventListener("click", () => showSection(["deletion"]));
      document.getElementById("playing").addEventListener("click", () => showSection(["playtimeCalcs"]));
+
 };
 
 // General function to refresh the displayed table data. 

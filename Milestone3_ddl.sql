@@ -337,11 +337,19 @@ insert into PlaySessions values('4567-5678-9999', '1004-234-5678', '659831TGC', 
 insert into PlaySessions values('7777-1832-6498', '1001-234-5678', '574883TGC', 'Vancouver', 119, TO_DATE('2026-01-05', 'YYYY-MM-DD'), 33);
 insert into PlaySessions values('1235-5678-1234', '1007-234-5678', '659831TGC', 'Richmond', 280, TO_DATE('2026-03-12', 'YYYY-MM-DD'), 4200);
 insert into PlaySessions values('1236-5678-1234', '1005-234-5678', '659831TGC', 'Shanghai', 30, TO_DATE('2026-03-21', 'YYYY-MM-DD'), 8);
-insert into PlaySessions values('1237-5678-1234', '1005-234-5678', '574883TGC', 'Seol', 20, TO_DATE('2026-03-20', 'YYYY-MM-DD'), 5);
+insert into PlaySessions values('1237-5678-1234', '1005-234-5678', '574883TGC', 'Seoul', 20, TO_DATE('2026-03-20', 'YYYY-MM-DD'), 5);
 insert into PlaySessions values('1238-5678-1234', '1008-234-5678', '574883TGC', 'Burnaby', 150, TO_DATE('2026-03-15', 'YYYY-MM-DD'), 0);
 insert into PlaySessions values('1239-5678-1234', '1008-234-5678', '659831TGC', 'Online', 420, TO_DATE('2026-03-18', 'YYYY-MM-DD'), 0);
 
-
+insert into PlaySessions values('1240-5678-1234', '1000-234-1234', '574883TGC', 'Vancouver', 109, TO_DATE('2026-02-15', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1241-5678-1234', '1002-234-1234', '574883TGC', 'Seattle', 109, TO_DATE('2026-01-06', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1242-5678-1234', '1003-234-1234', '574883TGC', 'Seattle', 109, TO_DATE('2026-01-07', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1243-5678-1234', '1004-234-5678', '574883TGC', 'Toronto', 109, TO_DATE('2026-03-04', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1244-5678-1234', '1006-234-5678', '574883TGC', 'Online', 109, TO_DATE('2026-03-06', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1245-5678-1234', '1007-234-5678', '574883TGC', 'Online', 109, TO_DATE('2026-03-07', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1246-5678-1234', '1009-234-5678', '574883TGC', 'Montreal', 109, TO_DATE('2026-03-11', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1247-5678-1234', '1010-234-5678', '574883TGC', 'Richmond', 109, TO_DATE('2026-03-07', 'YYYY-MM-DD'), 0);
+insert into PlaySessions values('1248-5678-1234', '1011-234-5678', '574883TGC', 'Online', 109, TO_DATE('2026-03-07', 'YYYY-MM-DD'), 0);
 
 -- insert into Players1 values('1234-5678-1234', '574883TGC', 'gamergame32');
 

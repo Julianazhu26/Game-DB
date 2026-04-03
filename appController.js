@@ -199,5 +199,22 @@ router.get('/aggregate-nested', async (req, res) => {
     }
 });
 
+//division
+router.get('/division', async (req, res) => {
+    // const { avgTime } = req.body;
+    const div = await appService.division();
+    if (div) {
+        res.json({ 
+            success: true,  
+            data: div
+        });
+    } else {
+        res.status(500).json({ 
+            success: false, 
+            message: "Nested Aggregation Failed!"
+        });
+    }
+});
+
 
 module.exports = router;
