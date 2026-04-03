@@ -335,6 +335,7 @@ function addCondition() {
     const div = document.createElement('div');
     div.className = "filter-row";
     div.innerHTML = `
+        <br>
         <select class = "attr">
             <option value = "title"> Title </option>
             <option value = "participantsNum"> Participants </option>

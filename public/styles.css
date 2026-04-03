@@ -97,6 +97,18 @@ h2, h3 {
     display: none;
 }
 
+select {
+    background-color: rgb(48, 62, 51);
+    color: #fff;
+    padding: 8px 8px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    outline: none;
+}
+
 .menu {
     display: flex;
     flex-wrap: wrap;
